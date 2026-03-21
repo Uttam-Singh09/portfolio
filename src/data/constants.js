@@ -6,7 +6,7 @@ export const personalInfo = {
   phone: "+91 7898127009",
   location: "Bhopal, Madhya Pradesh, India",
   linkedin: "https://www.linkedin.com/in/uttam-kumar26/",
-  github: "https://github.com/uttamkumar",
+  github: "https://github.com/Uttam-Singh09",
 };
 
 export const education = [
