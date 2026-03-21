@@ -24,7 +24,7 @@ export default function Certifications() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '20px',
+        gap: '32px',
       }}>
         {certifications.map((cert, i) => (
           <AnimatedSection key={cert.title} delay={i * 0.1}>

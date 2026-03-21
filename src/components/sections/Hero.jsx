@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
 import { personalInfo } from '../../data/constants'
 import { Button } from '../ui/button'
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaRocket } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaRocket, FaDownload } from 'react-icons/fa'
 
-const roles = ['Full Stack Developer', 'CS Engineering Student', 'Problem Solver', 'Tech Enthusiast']
+const roles = ['CS Engineering Student', 'Problem Solver', 'Tech Enthusiast']
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -196,6 +196,12 @@ export default function Hero() {
               <FaEnvelope /> Contact Me
             </Button>
           </Link>
+
+          <Button variant="outline" size="lg" style={{ borderColor: '#6366f1', color: '#c4b5fd' }} asChild>
+            <a href="/Uttam_Resume.pdf">
+              <FaDownload /> Resume
+            </a>
+          </Button>
         </motion.div>
 
         {/* Social Links */}
