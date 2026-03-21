@@ -1,5 +1,6 @@
 import SpaceScene from './components/three/SpaceScene'
 import Navbar from './components/Navbar'
+import CustomCursor from './components/CustomCursor'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Skills from './components/sections/Skills'
@@ -11,7 +12,8 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <div style={{ position: 'relative', minHeight: '100vh' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', cursor: 'none' }}>
+      <CustomCursor />
       {/* 3D Background */}
       <SpaceScene />
 
