@@ -93,6 +93,9 @@ export const projects = [
     ],
     color: "#6366f1",
     icon: "🤖",
+    image: "/nextgen.svg",
+    github: "https://github.com/Uttam-Singh09/Virtual-AI-Tutor",
+    live: "#",
   },
   {
     title: "Foodingo",
@@ -107,6 +110,9 @@ export const projects = [
     ],
     color: "#ec4899",
     icon: "🍔",
+    image: "/image.png",
+    github: "https://github.com/Uttam-Singh09/foodingo",
+    live: "https://foodingo.uttam.me",
   },
   {
     title: "Schedulify",
@@ -120,6 +126,9 @@ export const projects = [
     ],
     color: "#f59e0b",
     icon: "📊",
+    image: "/schedulify.svg",
+    github: "https://github.com/Uttam-Singh09/schedulify",
+    live: "#",
   },
 ];
 

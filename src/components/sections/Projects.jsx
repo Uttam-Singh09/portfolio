@@ -5,7 +5,7 @@ import { projects } from '../../data/constants'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
-import { FaChevronDown, FaChevronUp, FaExternalLinkAlt } from 'react-icons/fa'
+import { FaChevronDown, FaChevronUp, FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
 
 const projectBadgeVariant = {
   '#6366f1': 'default',
@@ -17,17 +17,33 @@ function ProjectCard({ project, index }) {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <AnimatedSection delay={index * 0.15}>
-      <Card className="relative overflow-hidden h-full">
+    <AnimatedSection delay={index * 0.15} className="h-full">
+      <Card className="relative overflow-hidden h-full flex flex-col">
         {/* Color accent */}
         <div style={{
           position: 'absolute',
           top: 0, left: 0, right: 0,
           height: '3px',
           background: `linear-gradient(90deg, ${project.color}, ${project.color}88, transparent)`,
+          zIndex: 20
         }} />
 
-        <CardHeader>
+        {/* Project Image */}
+        {project.image && (
+          <div className="w-full relative overflow-hidden group/image" style={{ aspectRatio: '16/9', backgroundColor: `${project.color}15` }}>
+            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(15,23,42,0.95)] to-transparent z-10" />
+            <img 
+              src={project.image} 
+              alt={project.title} 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover/image:scale-105"
+              onError={(e) => {
+                e.currentTarget.style.opacity = 0;
+              }}
+            />
+          </div>
+        )}
+
+        <CardHeader className="relative z-20">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <motion.div
@@ -49,13 +65,27 @@ function ProjectCard({ project, index }) {
                 </CardDescription>
               </div>
             </div>
-            <Button variant="ghost" size="icon" className="shrink-0">
-              <FaExternalLinkAlt style={{ fontSize: '0.8rem' }} />
-            </Button>
+            
+            <div style={{ display: 'flex', gap: '4px' }}>
+              {project.github && (
+                <Button variant="ghost" size="icon" className="shrink-0 hover:bg-slate-800" asChild>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" title="View GitHub Repo">
+                    <FaGithub style={{ fontSize: '1.2rem', color: '#c4b5fd' }} />
+                  </a>
+                </Button>
+              )}
+              {project.live && (
+                <Button variant="ghost" size="icon" className="shrink-0 hover:bg-slate-800" asChild>
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" title="View Live Site">
+                    <FaExternalLinkAlt style={{ fontSize: '0.9rem', color: '#c4b5fd' }} />
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="flex-grow relative z-20">
           {/* Tech Stack */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px' }}>
             {project.techStack.map((tech) => (
@@ -121,7 +151,7 @@ function ProjectCard({ project, index }) {
           </AnimatePresence>
         </CardContent>
 
-        <CardFooter>
+        <CardFooter className="relative z-20">
           <Button
             variant="outline"
             size="sm"
