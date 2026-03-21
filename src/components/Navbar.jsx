@@ -17,14 +17,8 @@ export default function Navbar() {
       
       if (currentScrollY > 60) {
         setScrolled(true)
-        if (currentScrollY > lastScrollY.current && !mobileOpen) {
-          setHidden(true)
-        } else {
-          setHidden(false)
-        }
       } else {
         setScrolled(false)
-        setHidden(false)
       }
       lastScrollY.current = currentScrollY
     }
@@ -37,7 +31,7 @@ export default function Navbar() {
     <>
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
-        animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
         className="fixed top-4 left-1/2 -translate-x-1/2 z-[1000] w-[calc(100%-2rem)] md:w-auto flex items-center justify-center"
         style={{

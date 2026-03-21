@@ -28,7 +28,7 @@ export default function Skills() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '32px',
+        gap: '40px',
       }}>
         {categories.map(([category, data], i) => (
           <AnimatedSection key={category} delay={i * 0.1}>

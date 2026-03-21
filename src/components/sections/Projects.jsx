@@ -163,7 +163,7 @@ export default function Projects() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        gap: '40px',
+        gap: '48px',
       }}>
         {projects.map((project, i) => (
           <ProjectCard key={project.title} project={project} index={i} />

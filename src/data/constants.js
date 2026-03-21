@@ -5,7 +5,7 @@ export const personalInfo = {
   email: "uksingh.aps@gmail.com",
   phone: "+91 7898127009",
   location: "Bhopal, Madhya Pradesh, India",
-  linkedin: "https://linkedin.com/in/uttamkumar",
+  linkedin: "https://www.linkedin.com/in/uttam-kumar26/",
   github: "https://github.com/uttamkumar",
 };
 
@@ -22,6 +22,12 @@ export const education = [
     degree: "Higher Secondary School, Class XII",
     grade: "Percentage: 76.2%",
     period: "Apr 2020 – Mar 2021",
+    icon: "🏫",
+  },
+  {
+    institution: "Army Public School, Bhopal (CBSE Board)",
+    degree: "Secondary School, Class X",
+    period: "2018 – 2019",
     icon: "🏫",
   },
 ];
